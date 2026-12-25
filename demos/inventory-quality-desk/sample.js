@@ -1,2 +1,0 @@
-// Synthetic sample from the original Python CLI demo.
-window.INVENTORY_SAMPLE="sku,name,quantity,unit_price\n\" inv-001 \",\" Blue   notebooks \",12,2.50\nINV-001,Blue notebooks,12,2.5\ninv-002,Black markers,0,1.25\nINV-003,\"USB cable, 1 m\",5,4.75\nINV-004,Desk lamp,-2,15.00\nINV-005,Paper clips,10,abc\n,Missing reference,3,2.00\nINV-006,Storage box,6,8.00\ninv-006,Storage box,7,8.00\nINV-007,Shipping labels,20,0.35\nINV-008,=SAMPLE(),2,1.00\n";
