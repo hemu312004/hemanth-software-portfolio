@@ -77,7 +77,7 @@ class PortfolioTest(unittest.TestCase):
         bad=dict(projects[0],variant_url="https://example.com",variant_verified=False)
         with self.assertRaises(ValueError):build.validate(bad,profile)
     def test_status_disclosures_no_placeholder_links(self):
-        home=(ROOT/"dist/index.html").read_text();self.assertIn("Original fictional title artwork",home);self.assertIn("Original fictional product artwork",home);self.assertNotIn("More applications",home);self.assertNotIn('href="#"',home);self.assertNotIn("Inventory Quality Desk",home);self.assertNotIn("SalesLab",home)
+        home=(ROOT/"dist/index.html").read_text();self.assertIn("Licensed cinematic concept photography",home);self.assertIn("Licensed illustrative product photography",home);self.assertNotIn("More applications",home);self.assertNotIn('href="#"',home);self.assertNotIn("Inventory Quality Desk",home);self.assertNotIn("SalesLab",home)
         for path in self.files:
             txt=path.read_text().lower();self.assertEqual(txt.count("independent ai-assisted portfolio projects; fictional demo data, not client work"),1);self.assertNotIn("lorem ipsum",txt);self.assertNotIn("personal review and reproduction by hemanth remain pending",txt);self.assertNotRegex(txt,r"\b(?:confidential employer project|client testimonial placeholder|fake client review)\b")
     def test_retired_content_removed(self):

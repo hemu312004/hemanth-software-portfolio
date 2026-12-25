@@ -40,12 +40,12 @@ def validate(project, profile):
         art=project["artwork"]
         alt=project.get("artwork_alt") or []
         if len(art)!=3 or len(alt)!=3 or any(not x for x in alt):
-            raise ValueError("Three original artwork images require descriptive alt text")
+            raise ValueError("Three project artwork images require descriptive alt text")
         for asset in art:
             if not re.fullmatch(r"assets/artwork/[a-z0-9][a-z0-9._-]*\.(?:jpg|jpeg|png|svg|webp)",asset):
-                raise ValueError("Artwork must be an original bundled local image")
+                raise ValueError("Artwork must be a bundled local image")
             if not (SRC/"static"/asset).is_file():
-                raise ValueError("Original artwork file missing")
+                raise ValueError("Project artwork file missing")
     if project.get("showcase_url"):
         link_url(project["showcase_url"])
         if project.get("showcase_verified") is not True or not project.get("showcase_verified_at"):
@@ -101,11 +101,11 @@ def media(p,base):
     if art:
         pictures=[f'<img src="{base}{e(path)}" alt="{e(alt)}" loading="lazy">' for path,alt in zip(art,p["artwork_alt"])]
         kind="cinema-art" if p["slug"]=="afterglow-cinema" else "commerce-art"
-        label="Original fictional title artwork" if kind=="cinema-art" else "Original fictional product artwork"
+        label="Licensed cinematic concept photography" if kind=="cinema-art" else "Licensed illustrative product photography"
         return f'<div class="project-media flagship-art {kind}"><div class="art-main">{pictures[0]}</div><div class="art-pair">{pictures[1]}{pictures[2]}</div><span class="media-note">{e(label)}</span></div>'
     if p.get("screenshot"):
         return f'<div class="project-media image"><img src="{base}{e(p["screenshot"])}" alt="{e(p["screenshot_alt"])}" loading="lazy"><span class="media-note">{e(p["screenshot_kind"])}</span></div>'
-    raise ValueError("Featured projects require original artwork or verified media")
+    raise ValueError("Featured projects require verified project photography or media")
 def chips(p):
     return f'<ul class="tech-list" aria-label="Technologies used">{"".join(f"<li>{e(x)}</li>" for x in p["stack"])}</ul>' if p["stack"] else ""
 def badges(p):
@@ -142,7 +142,7 @@ def home(profile,projects):
     return f'''<main id="main">
 <section class="hero" aria-labelledby="hero-heading"><div class="container hero-grid"><div class="hero-content"><p class="overline"><span class="status-light"></span>{e(profile["name"])} · {e(profile["location"])}</p><h1 id="hero-heading">From screen <span>to server.</span></h1><p class="hero-lead">{e(profile["summary"])}</p><div class="button-row"><a class="button primary" href="#work">Explore the work</a><a class="button secondary" href="#about">About me</a></div><div class="hero-tech" aria-label="Technical focus"><span>Front end</span><span>APIs</span><span>Databases</span></div></div>
 <aside class="hero-aside" aria-label="Full-stack development focus"><div class="stack-visual"><div class="stack-window one"><div class="window-chrome"><i></i><i></i><i></i><span>interface</span></div><div class="window-content"><div class="wire-frame"><div></div><div></div><div></div></div><div class="mini-chart"><b></b><b></b><b></b><b></b></div></div></div><div class="stack-window two"><div class="window-chrome"><i></i><i></i><i></i><span>api</span></div><div class="code-lines"><span>GET /api/catalog</span><em>200 OK</em><span>POST /api/watchlist</span><em>200 OK</em></div></div><div class="stack-window three"><div class="window-chrome"><i></i><i></i><i></i><span>data</span></div><div class="db-lines"><span>users</span><span>sessions</span><span>records</span><svg viewBox="0 0 64 54" aria-hidden="true"><ellipse cx="32" cy="12" rx="23" ry="8"/><path d="M9 12v28c0 4 10 8 23 8s23-4 23-8V12M9 26c0 4 10 8 23 8s23-4 23-8"/></svg></div></div></div><p class="visual-label">Architecture illustration · UI / API / data</p></aside></div></section>
-<section id="work" class="section projects-section"><div class="container"><div class="section-heading"><div><p class="overline">Portfolio</p><h2>Selected work.</h2></div><p>Two flagship applications. Explore the live browser-local editions or read the separate full-stack source.</p></div><div class="featured-grid">{''.join(card(p,True) for p in projects)}</div><p class="project-note">Independent AI-assisted portfolio projects; fictional demo data, not client work. Original project artwork, not screenshots.</p></div></section>
+<section id="work" class="section projects-section"><div class="container"><div class="section-heading"><div><p class="overline">Portfolio</p><h2>Selected work.</h2></div><p>Two flagship applications. Explore the live browser-local editions or read the separate full-stack source.</p></div><div class="featured-grid">{''.join(card(p,True) for p in projects)}</div><p class="project-note">Independent AI-assisted portfolio projects; fictional demo data, not client work. Licensed project photography, not screenshots.</p></div></section>
 <section id="services" class="section services-section"><div class="container split"><div><p class="overline">Technical direction</p><h2>Full-stack, end to end.</h2><p class="muted">Interfaces that connect to real backend behavior.</p></div><div class="service-list"><article class="service"><div><h3>Responsive front ends</h3></div><p>Clear layouts, meaningful interactions, accessible controls and understandable application states.</p></article><article class="service"><div><h3>APIs and data</h3></div><p>REST interfaces, authentication and persistence, validation, and transaction-safe application rules.</p></article><article class="service"><div><h3>Product workflows</h3></div><p>Media playback, discovery, shopping carts, wishlists and simulated checkout.</p></article></div></div></section>
 <section id="about" class="section"><div class="container"><div class="section-heading"><div><p class="overline">About</p><h2>Hi, I’m Hemanth.</h2></div></div><div class="about-grid"><article class="panel"><h3>Background</h3><p>{e(profile["about"])}</p><p>{e(profile["approach"])}</p><div class="edu"><strong>{e(profile["education"])}</strong><span>CGPA: {e(profile["cgpa"])}</span></div></article><article class="panel"><h3>Technical background</h3><ul class="skills"><li><strong>Languages</strong><span>Python, Java, C, JavaScript</span></li><li><strong>Web applications</strong><span>HTML, CSS, responsive interfaces, API workflows</span></li><li><strong>Portfolio technologies</strong><span>FastAPI, SQLite, REST, HTML video</span></li><li><strong>Development tools</strong><span>Git, GitHub, VS Code, Eclipse</span></li></ul></article></div></div></section>
 <section id="contact" class="section contact"><div class="container contact-grid"><div><p class="overline">Explore</p><h2>Take a look<br>under the hood.</h2><p>Try both live browser-local demos, then explore or run the documented full-stack source locally.</p></div><div class="contact-actions">{contact_actions(profile)}</div></div></section>

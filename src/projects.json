@@ -2,19 +2,19 @@
   {
     "slug": "afterglow-cinema",
     "title": "Netflix Clone",
-    "category": "FLAGSHIP \u00b7 STREAMING APP",
+    "category": "FLAGSHIP · STREAMING APP · UNOFFICIAL",
     "state": "Live",
-    "status_detail": "13 backend tests \u00b7 live browser demo",
-    "summary": "An unofficial Netflix-inspired streaming interface with cinematic browsing, editable fictional profiles, saved watchlists, resume playback and real-title reference metadata.",
-    "audience": "Streaming-product exploration and media-library use cases.",
-    "problem": "A streaming interface must connect discovery, player controls, profile selection and reliable playback state\u2014not just render a catalog.",
-    "solution": "A black-and-red streaming frontend connects to a Python HTTP service and SQLite-backed sessions, editable fictional profiles, catalog, watchlist and playback progress.",
+    "status_detail": "24 playable previews · 48 artwork crops · live browser demo",
+    "summary": "An unofficial Netflix-style browsing experience with 24 real short motion previews, cinematic photography, profile-local watchlists, search and playback resume.",
+    "audience": "Streaming product and media-library exploration.",
+    "problem": "A streaming interface needs discovery, player controls, profile selection and reliable progress, not just a catalog.",
+    "solution": "The live Netflix Clone is a standalone browser edition. The separate original-branded Afterglow Cinema source runs on a local Python/SQLite backend and adds persistent authentication, profile-scoped activity, episodic catalog and protected playback.",
     "features": [
-      "12 original fictional titles, posters, backdrops and playable silent clips",
-      "12 clearly labelled real-title references, sourced from Netflix Tudum",
-      "Profile chooser and fictional alias/avatar editor with isolated data",
-      "Catalog search, genre recommendations, My List and playback resume",
-      "Silent original wordmark animation, accessible content rails and player controls"
+      "24 distinct playable eight-second silent previews and 48 licensed photographic artwork crops",
+      "Rotating hero, searchable catalog, genre and sort filters, title details and local recommendations",
+      "Browser-local profile chooser, My List, likes and playback resume",
+      "Native playback with seek, fullscreen and picture-in-picture where supported",
+      "Separate local Afterglow Cinema backend with real accounts, profile data, protected playback and administrative workflows"
     ],
     "stack": [
       "Python",
@@ -23,9 +23,9 @@
       "JavaScript",
       "HTML video"
     ],
-    "challenge": "Persist player position and profile-scoped state while serving authenticated byte-range media reliably.",
-    "verification": "13 automated full-stack tests passed, covering authenticated HTTP and SQLite, original media decode, real-title reference separation, profiles and recommendations. Real browser testing covered nine scenarios, including profile chooser, catalog, watchlist, original silent playback and native resume. The public browser-local edition was checked live for profile chooser and playable original clips.",
-    "scope": "Unofficial portfolio demonstration, not affiliated with Netflix. Original silent clips are playable; real-title references are metadata only. No commercial films, protected audio, paid subscriptions or actual transactions. The public demo is browser-local; the separate Python/SQLite backend runs locally and is not publicly deployed.",
+    "challenge": "Persist playback state and keep the browser-only showcase distinct from real account-scoped backend storage.",
+    "verification": "All 24 local MP4 files were independently decoded. The public static edition passed actual Chrome project-path playback and six-width layout checks (360, 390, 768, 1024, 1440 and 1920 px), including profile selection and title details; 80 unique resource paths returned HTTP 200 during the exact project-path audit. The live public URL was subsequently checked. Separate local backend tests verified real authenticated accounts, profile isolation, protected media and administration.",
+    "scope": "Unofficial demonstration, not affiliated with Netflix. All playable media is short silent original animation or a licensed-photo motion edit; real-title references are metadata only. No commercial films, full-length episodes, DRM, paid subscriptions or Netflix login. The live demo stores sample data in the browser. The separate original-branded Afterglow Cinema Python/SQLite backend runs locally and is not publicly deployed.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
@@ -35,36 +35,36 @@
       "assets/artwork/afterglow-violet-poster.jpg"
     ],
     "artwork_alt": [
-      "Original desert road backdrop with orange sun",
-      "Original Letters from Orbit Nine fictional film poster",
-      "Original Beneath Violet Snow fictional film poster"
+      "Licensed desert highway sunset photograph cropped as fictional title artwork",
+      "Licensed astronaut photograph cropped as a fictional motion-preview poster",
+      "Licensed forest beneath a purple sky photograph cropped as fictional title artwork"
     ],
     "demo_url": "https://hemu312004.github.io/afterglow-cinema/",
     "repo_url": "https://github.com/hemu312004/afterglow-cinema",
     "repo_verified": true,
     "demo_verified": true,
-    "live_verified_at": "2026-12-25T01:34:03Z",
+    "live_verified_at": "2026-12-25T02:30:50Z",
     "local_demo": null,
     "local_demo_label": null,
-    "proof_label": "Backend & media verified",
-    "local_setup": "Python 3.10+ \u00b7 python server.py \u00b7 local workspace",
+    "proof_label": "Media & browser verified",
+    "local_setup": "Afterglow Cinema · Python + SQLite · run locally with python server.py",
     "demo_label": "Browser-local demo"
   },
   {
     "slug": "aerivel-studio",
     "title": "Aerivel Studio",
-    "category": "FLAGSHIP \u00b7 ECOMMERCE APP",
+    "category": "FLAGSHIP · ECOMMERCE APP",
     "state": "Live",
-    "status_detail": "8 HTTP/DB groups \u00b7 live browser demo",
-    "summary": "An original editorial ecommerce prototype with fictional products, customer accounts, cart, wishlist, stock and controlled simulated checkout.",
+    "status_detail": "20 photographed product concepts · live browser demo",
+    "summary": "An editorial storefront with 20 fictional product concepts represented by licensed photography, a persistent browser bag, wishlist, stock and simulated checkout.",
     "audience": "Commerce workflow and storefront exploration.",
-    "problem": "A stylish storefront is incomplete without account isolation, stock validation, persistent order state and safe transaction handling.",
-    "solution": "A modern editorial browser interface connects to FastAPI and SQLite, with server-authoritative price calculations, transaction-safe stock decrements and per-account order records.",
+    "problem": "A storefront needs more than attractive photography: a useful catalog, consistent bag and order state, and reliable stock rules.",
+    "solution": "The live browser edition uses localStorage to demonstrate the storefront, bag and checkout. A separate FastAPI/SQLite source implements account isolation, server-authoritative prices, inventory transactions and durable order records.",
     "features": [
-      "20 original illustrated fictional products plus original hero artwork",
-      "Search, categories, price/stock filters and sorting",
-      "Persistent demo accounts, cart, wishlist and order history",
-      "Controlled simulated checkout with concurrency and idempotence safeguards"
+      "20 fictional product concepts with licensed illustrative stock photography and a photographic hero",
+      "Search, category and price/stock filters, sort and product detail",
+      "Browser-local shopping bag, wishlist and order history",
+      "Simulated checkout and sample stock decrement; separate transactional FastAPI/SQLite backend"
     ],
     "stack": [
       "Python",
@@ -74,30 +74,30 @@
       "JavaScript"
     ],
     "challenge": "Prevent duplicate orders and overselling when multiple transactions contend for the same sample inventory.",
-    "verification": "8 real HTTP/SQLite test groups and 5 frontend-controller scenarios passed. Real desktop browser checks covered 20 products, category/price filtering, registration, cart and wishlist persistence, quantity $38 to $76, fictional order with stock 12 to 10, order history after login, and demo account cleanup. Database tests cover concurrent stock constraints and idempotent retry handling. Published FastAPI source and original hero artwork were checked against the remote repository. The public browser-local edition was checked live for the 20-product catalog and cart.",
-    "scope": "Fictional storefront only. No real payment, payment data, shipping or merchant transactions. The public demo stores sample state in the browser; the separate FastAPI/SQLite backend runs locally and is not publicly deployed. Mobile and production deployment remain unverified.",
+    "verification": "The local FastAPI/SQLite edition passed 8 real HTTP/database test groups and 5 frontend-controller scenarios, including account persistence, quantity changes, fictional checkout, concurrency and idempotence. The public browser-local edition was checked live for its 20-product catalog and cart; the browser storage module also verifies filtering, stock guards, wishlist, checkout and reset.",
+    "scope": "Fictional storefront. Stock photographs illustrate product concepts and are not actual merchandise for sale. No real payment, payment data, shipping or merchant transaction. The public demo is browser-local; the separate FastAPI/SQLite backend runs locally and is not publicly deployed.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
     "artwork": [
-      "assets/artwork/aerivel-hero.svg",
-      "assets/artwork/aerivel-lamp.svg",
-      "assets/artwork/aerivel-vase.svg"
+      "assets/artwork/aerivel-hero.jpg",
+      "assets/artwork/aerivel-lamp.jpg",
+      "assets/artwork/aerivel-vase.jpg"
     ],
     "artwork_alt": [
-      "Original Aerivel fictional editorial objects scene",
-      "Original Arc Lamp product illustration",
-      "Original Terra Vase product illustration"
+      "Licensed ceramic tableware interior photograph used in the storefront hero",
+      "Licensed lamp-on-table photograph illustrating the fictional Arc Lamp",
+      "Licensed ceramic vase on a table illustrating the fictional Terra Vase"
     ],
     "demo_url": "https://hemu312004.github.io/aerivel-store/",
     "repo_url": "https://github.com/hemu312004/aerivel-store",
     "repo_verified": true,
     "demo_verified": true,
-    "live_verified_at": "2026-12-25T01:34:03Z",
+    "live_verified_at": "2026-12-25T02:30:50Z",
     "local_demo": null,
     "local_demo_label": null,
-    "proof_label": "Real API coverage",
-    "local_setup": "Python 3.12 \u00b7 FastAPI dependencies \u00b7 python run.py \u00b7 local demo",
+    "proof_label": "Storefront & backend verified",
+    "local_setup": "Python 3.12 · FastAPI dependencies · python run.py · local demo",
     "demo_label": "Browser-local demo"
   }
 ]
