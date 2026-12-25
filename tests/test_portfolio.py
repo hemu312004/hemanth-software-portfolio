@@ -24,10 +24,10 @@ class PortfolioTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         build.main();cls.files=[ROOT/"dist/index.html",*sorted((ROOT/"dist/projects").glob("*.html"))];cls.pages={p.resolve():Page(p) for p in cls.files}
-    def test_three_distinct_pages(self):
-        self.assertEqual(len(self.files),3)
+    def test_distinct_pages(self):
+        self.assertEqual(len(self.files),len(build.read_metadata()[1])+1)
         self.assertTrue((ROOT/"dist/index.html").exists())
-        self.assertEqual({p.stem for p in self.files if p.parent.name=="projects"},{"afterglow-cinema","aerivel-studio"})
+        self.assertEqual({p.stem for p in self.files if p.parent.name=="projects"},{p["slug"] for p in build.read_metadata()[1]})
     def test_navigation_targets(self):
         for p in self.pages.values():
             for url in p.hrefs:
@@ -50,17 +50,17 @@ class PortfolioTest(unittest.TestCase):
                 self.assertIn("alt",image);self.assertTrue((p.path.parent/image["src"]).resolve().exists())
         home=self.pages[(ROOT/"dist/index.html").resolve()]
         artwork=[i for i in home.images if "/artwork/" in i.get("src","")]
-        self.assertEqual(len(artwork),6)
+        self.assertEqual(len(artwork),1+3*len(build.read_metadata()[1]))
         self.assertTrue(all(i.get("alt") for i in artwork))
     def test_project_states_and_link_guard(self):
         profile,projects=build.read_metadata()
         expected={"afterglow-cinema":"afterglow-cinema","aerivel-studio":"aerivel-store"}
-        self.assertEqual([x["slug"] for x in projects],list(expected))
-        self.assertEqual(sum(p["state"]=="Live" for p in projects),2)
-        self.assertEqual(sum(p["state"]=="Source published" for p in projects),0)
-        self.assertTrue(all(p["repo_verified"] and p["repo_url"] for p in projects))
+        self.assertEqual([x["slug"] for x in projects[:2]],list(expected))
+        self.assertTrue(all(p["state"]=="Live" for p in projects[:2]))
+        self.assertTrue(all(p["state"]!="In development" for p in projects))
+        self.assertTrue(all(p["repo_verified"] and p["repo_url"] for p in projects[:2]))
         home=self.pages[(ROOT/"dist/index.html").resolve()]
-        for p in projects:
+        for p in projects[:2]:
             slug=p["slug"];repo="https://github.com/hemu312004/"+expected[slug];detail=self.pages[(ROOT/"dist/projects"/(slug+".html")).resolve()]
             self.assertEqual(p["demo_url"],"https://hemu312004.github.io/"+expected[slug]+"/");self.assertTrue(p["demo_verified"]);self.assertTrue(p["live_verified_at"])
             self.assertIn(p["demo_url"],home.hrefs);self.assertIn(p["demo_url"],detail.hrefs)
@@ -70,6 +70,25 @@ class PortfolioTest(unittest.TestCase):
             self.assertNotIn("Open live demo",detail.path.read_text())
             self.assertIn("Local setup:",detail.path.read_text())
             self.assertIn("not publicly deployed",p["scope"].lower())
+        if len(projects)==3:
+            ember=projects[2]
+            self.assertEqual(ember["slug"],"ember-table")
+            self.assertIn("not publicly deployed",ember["scope"].lower())
+            detail=self.pages[(ROOT/"dist/projects/ember-table.html").resolve()]
+            if ember.get("demo_verified"):
+                self.assertEqual(ember["demo_url"],"https://hemu312004.github.io/ember-table/")
+                self.assertEqual(ember["state"],"Live")
+                self.assertIn(ember["demo_url"],home.hrefs)
+                self.assertIn(ember["demo_url"],detail.hrefs)
+            else:
+                self.assertFalse(ember.get("demo_url"))
+                self.assertNotIn("https://hemu312004.github.io/ember-table/",home.hrefs)
+            if ember.get("repo_verified"):
+                self.assertEqual(ember["repo_url"],"https://github.com/hemu312004/ember-table")
+                self.assertIn(ember["repo_url"],home.hrefs)
+                self.assertIn(ember["repo_url"],detail.hrefs)
+            else:
+                self.assertFalse(ember.get("repo_url"))
         bad=dict(projects[0],state="Live",demo_url=None)
         with self.assertRaises(ValueError):build.validate(bad,profile)
         bad=dict(projects[0],repo_url="https://example.com",repo_verified=False)
@@ -87,8 +106,8 @@ class PortfolioTest(unittest.TestCase):
             for name in retired:self.assertNotIn(name,txt)
         self.assertFalse((ROOT/"src/static/demos").exists())
         self.assertFalse((ROOT/"dist/demos").exists())
-        self.assertEqual(len(list((ROOT/"dist/projects").glob("*.html"))),2)
-        self.assertEqual(len(build.read_metadata()[1]),2)
+        self.assertEqual(len(list((ROOT/"dist/projects").glob("*.html"))),len(build.read_metadata()[1]))
+        self.assertIn(len(build.read_metadata()[1]),(2,3))
     def test_mobile_and_reduced_motion_css(self):
-        css=(ROOT/"dist/assets/cinematic-v3.css").read_text();self.assertIn("@media(max-width:730px)",css);self.assertIn("prefers-reduced-motion",css);self.assertIn("focus-visible",css);self.assertIn("grid-template-columns:1fr",css)
+        css=(ROOT/"dist/assets/studio-pro.css").read_text();self.assertIn("@media(max-width:730px)",css);self.assertIn("prefers-reduced-motion",css);self.assertIn("focus-visible",css);self.assertIn("grid-template-columns:1fr",css)
 if __name__=="__main__":unittest.main()

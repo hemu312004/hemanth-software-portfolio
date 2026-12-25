@@ -99,5 +99,56 @@
     "proof_label": "Storefront & backend verified",
     "local_setup": "Python 3.12 · FastAPI dependencies · python run.py · local demo",
     "demo_label": "Browser-local demo"
+  },
+  {
+    "slug": "ember-table",
+    "title": "Ember Table",
+    "category": "FLAGSHIP · RESTAURANT OPERATIONS",
+    "state": "Live",
+    "status_detail": "Order, seating and kitchen workflows · live browser demo",
+    "summary": "A wood-fired restaurant concept combining a customer menu, sample ordering and seating-slot reservations with a staff kitchen dashboard.",
+    "audience": "Restaurant owners exploring a digital ordering and operations workflow.",
+    "problem": "Customer orders, seat availability and kitchen records need to stay consistent even when multiple requests arrive at once.",
+    "solution": "A responsive customer-facing menu and staff dashboard connect to a local Python HTTP API and SQLite database. The public browser edition demonstrates the same workflows with localStorage, not shared server state.",
+    "features": [
+      "Customer menu, cart, pickup/dine-in sample ordering and simulated checkout",
+      "Seating-slot availability and guest-owned reservation cancellation",
+      "Kitchen order progression from received to completed, with stock restore on eligible cancellation",
+      "Staff controls for inventory, menu visibility, prices and statuses in the authenticated local backend",
+      "Server-authoritative integer-cent totals, transaction-safe stock/seating rules and request idempotence"
+    ],
+    "stack": [
+      "Python",
+      "SQLite",
+      "REST JSON",
+      "JavaScript",
+      "HTML/CSS"
+    ],
+    "challenge": "Use atomic database transactions to enforce seating capacity and prevent overselling, while keeping guest records isolated from staff-only workflows.",
+    "verification": "Seven real localhost HTTP/SQLite test groups passed, covering concurrent capacity, inventory rules, exact accounting, duplicate-request handling, kitchen transitions, guest/staff isolation, CSRF enforcement and persistence across server restart. Static browser adapter regression passed; the live public browser edition passed menu filtering, cart and sample order, simulated kitchen transition and cancellation/restock, seat reservation and cancellation, and activity persistence after reload. All six self-hosted images loaded.",
+    "scope": "Fictional restaurant concept. No actual food orders, reservations, payments, messages or personal details. Seat availability represents 30-minute modeled seating capacity, not physical table layout or occupancy. The public browser edition uses browser-local storage and simulated staff mode; the separate Python/SQLite backend is loopback-only and not publicly deployed. Imagery is original AI-generated illustrative artwork, not a real restaurant or dishes.",
+    "screenshot": null,
+    "screenshot_alt": null,
+    "screenshot_kind": null,
+    "artwork": [
+      "assets/artwork/ember-room.webp",
+      "assets/artwork/ember-pizza.webp",
+      "assets/artwork/ember-salmon.webp"
+    ],
+    "artwork_alt": [
+      "Original synthetic illustration of the fictional Ember Table dining room",
+      "Original synthetic pizza dish concept",
+      "Original synthetic salmon dish concept"
+    ],
+    "demo_url": "https://hemu312004.github.io/ember-table/",
+    "repo_url": "https://github.com/hemu312004/ember-table",
+    "repo_verified": true,
+    "demo_verified": true,
+    "live_verified_at": "2026-12-25T03:16:32Z",
+    "local_demo": null,
+    "local_demo_label": null,
+    "proof_label": "Backend transaction tests passed",
+    "local_setup": "Python 3.10+ · SQLite · python app.py · local staff password from console",
+    "demo_label": "Browser-local demo"
   }
 ]

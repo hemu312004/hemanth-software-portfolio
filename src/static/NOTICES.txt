@@ -1,6 +1,6 @@
 Portfolio photographic asset notices
 
-The six JPEGs are copied unchanged from the two current project editions.
+The six JPEGs are copied unchanged from Netflix Clone and Aerivel.
 All photographs are illustrative, licensed under the Pexels license:
 https://www.pexels.com/license/
 They are not part of the software code license, are not screenshots, do not imply endorsement,
@@ -20,3 +20,7 @@ Aerivel Studio illustrative stock photography:
 Original project credits: https://github.com/hemu312004/aerivel-store
 
 The films, product concepts and demo records are fictional. Software, photographs and media remain subject to their respective project licenses.
+
+Ember Table original synthetic editorial imagery:
+- ember-room.webp, ember-pizza.webp, ember-salmon.webp copied unchanged from project source interior.webp, pizza.webp, salmon.webp. Original OpenAI ImageGen fictional concepts, not actual merchant photos, dishes or venue.
+Original project credit: https://github.com/hemu312004/ember-table
