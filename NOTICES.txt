@@ -1,56 +1,22 @@
-Original portfolio artwork notices
+Portfolio photographic asset notices
 
-=== Afterglow Cinema original artwork ===
-The selected backdrop JPEG and two poster JPEGs are original project art copied from the generated fictional catalogue. They are not screenshots, existing film artwork or commercial assets.
-# Original asset provenance
+The six JPEGs are copied unchanged from the two current project editions.
+All photographs are illustrative, licensed under the Pexels license:
+https://www.pexels.com/license/
+They are not part of the software code license, are not screenshots, do not imply endorsement,
+and are not depictions of official films or actual merchandise for sale.
+Source credits are retained from each application's PHOTO_CREDITS.md.
 
-All images, story titles/loglines and MP4 clips in this project were generated specifically for this AI-assisted fictional portfolio project by the original Python implementation `generate_media.py` and FFmpeg encoding. Every video is a silent visual animation with no audio stream. The generator draws seeded geometric compositions, landscapes, abstract scenes and typographic text; it does not retrieve web art, copyrighted film recordings, logos or music.
+Netflix Clone / Afterglow Cinema photographic concept artwork:
+- afterglow-backdrop.jpg — Francesco Ungaro (mile-79): https://www.pexels.com/photo/stunning-sunset-over-desert-highway-32901668/
+- afterglow-orbit-poster.jpg — Pixabay (orbit-nine): https://www.pexels.com/photo/astronaut-on-planet-355956/
+- afterglow-violet-poster.jpg — Chris F (violet-snow): https://www.pexels.com/photo/a-forest-under-the-purple-sky-6750412/
+Original project credits: https://github.com/hemu312004/afterglow-cinema
 
-Bundled original source and original generated assets are offered under the same MIT terms as the project **to the extent applicable rights are held**. Fonts used to render typography are DejaVu Sans system fonts; font files are not distributed in this repository. No third-party film title, person, character, streaming-service brand or existing artwork is deliberately reproduced. Names and stories are fictional; any coincidental resemblance is not affiliation.
+Aerivel Studio illustrative stock photography:
+- aerivel-hero.jpg: https://www.pexels.com/photo/ceramic-tablewares-on-the-table-11232063/
+- aerivel-lamp.jpg: https://www.pexels.com/photo/lamp-on-table-6825311/
+- aerivel-vase.jpg: https://www.pexels.com/photo/ceramic-vase-on-table-8767273/
+Original project credits: https://github.com/hemu312004/aerivel-store
 
-No claim is made that a generated asset qualifies for exclusive copyright protection in every jurisdiction. This is a demonstration, not a commercial motion picture or actual streaming catalog.
-MIT License
-
-Copyright (c) 2026 Afterglow Cinema project contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-=== Aerivel Studio original artwork ===
-The hero and selected product SVGs are original fictional project illustrations; not real merchandise photography.
-MIT License
-
-Copyright (c) 2026 Original portfolio project contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The films, product concepts and demo records are fictional. Software, photographs and media remain subject to their respective project licenses.
