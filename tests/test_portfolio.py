@@ -48,7 +48,7 @@ class PortfolioTest(unittest.TestCase):
             for asset in p.assets:
                 parsed=urlparse(asset);self.assertFalse(parsed.scheme or parsed.path.startswith("/"));self.assertTrue((p.path.parent/parsed.path).is_file())
             for image in p.images:
-                self.assertIn("alt",image);self.assertTrue((p.path.parent/image["src"]).resolve().exists())
+                self.assertIn("alt",image);self.assertTrue((p.path.parent/urlparse(image["src"]).path).resolve().exists())
         home=self.pages[(ROOT/"dist/index.html").resolve()]
         artwork=[i for i in home.images if "/artwork/" in i.get("src","")]
         self.assertEqual(len(artwork),1+3*len(build.read_metadata()[1]))
