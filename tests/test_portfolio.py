@@ -18,7 +18,8 @@ class Page(HTMLParser):
         if tag=="html":self.language=d.get("lang")=="en"
         if tag=="a":self.hrefs.append(d.get("href",""))
         if tag=="img":self.images.append(d)
-        if d.get("src"):self.assets.append(d["src"])
+        if d.get("src") and tag!="iframe":self.assets.append(d["src"])
+        if tag=="iframe":self.errors.extend([] if d.get("src","").startswith("https://docs.google.com/forms/d/e/") else ["Unexpected iframe"])
         if tag=="link" and d.get("href"):self.assets.append(d["href"])
 class PortfolioTest(unittest.TestCase):
     @classmethod
@@ -58,6 +59,7 @@ class PortfolioTest(unittest.TestCase):
         self.assertEqual([x["slug"] for x in projects[:2]],list(expected))
         self.assertTrue(all(p["state"]=="Live" for p in projects[:2]))
         self.assertTrue(all(p["state"]!="In development" for p in projects))
+        self.assertTrue(all("github.com/hemu312004" not in href for page in self.pages.values() for href in page.hrefs))
         self.assertTrue(all(p["repo_verified"] and p["repo_url"] for p in projects[:2]))
         home=self.pages[(ROOT/"dist/index.html").resolve()]
         for p in projects[:2]:
@@ -65,8 +67,8 @@ class PortfolioTest(unittest.TestCase):
             self.assertEqual(p["demo_url"],"https://hemu312004.github.io/"+expected[slug]+"/");self.assertTrue(p["demo_verified"]);self.assertTrue(p["live_verified_at"])
             self.assertIn(p["demo_url"],home.hrefs);self.assertIn(p["demo_url"],detail.hrefs)
             self.assertIn("Browser-local demo",detail.path.read_text())
-            self.assertIn("Full-stack source",detail.path.read_text())
-            self.assertEqual(p["repo_url"],repo);self.assertIn(repo,detail.hrefs);self.assertIn(repo,home.hrefs)
+            self.assertNotIn("Full-stack source",detail.path.read_text())
+            self.assertEqual(p["repo_url"],repo);self.assertNotIn(repo,detail.hrefs);self.assertNotIn(repo,home.hrefs)
             self.assertNotIn("Open live demo",detail.path.read_text())
             self.assertIn("Local setup:",detail.path.read_text())
             self.assertIn("not publicly deployed",p["scope"].lower())
@@ -99,7 +101,7 @@ class PortfolioTest(unittest.TestCase):
         _,projects=build.read_metadata()
         k=next(p for p in projects if p["slug"]=="kiyori-atelier")
         home=self.pages[(ROOT/"dist/index.html").resolve()]
-        self.assertIn(k["demo_url"],home.hrefs);self.assertIn(k["repo_url"],home.hrefs)
+        self.assertIn(k["demo_url"],home.hrefs);self.assertNotIn(k["repo_url"],home.hrefs)
         for p in (ROOT/"projects/kiyori-atelier/public").rglob("*"):
             if p.is_file():self.assertEqual(p.read_bytes(),(ROOT/"src/static/demos/kiyori-atelier"/p.relative_to(ROOT/"projects/kiyori-atelier/public")).read_bytes())
     def test_status_disclosures_no_placeholder_links(self):
@@ -115,6 +117,15 @@ class PortfolioTest(unittest.TestCase):
         self.assertTrue((ROOT/"dist/demos/kiyori-atelier/index.html").exists())
         self.assertEqual(len(list((ROOT/"dist/projects").glob("*.html"))),len(build.read_metadata()[1]))
         self.assertIn(len(build.read_metadata()[1]),(2,3,4))
+    def test_public_contact_and_locales(self):
+        html=(ROOT/"dist/index.html").read_text()
+        self.assertIn("mailto:chhemanthnagnaidu@gmail.com",html)
+        self.assertIn("https://docs.google.com/forms/d/e/",html)
+        self.assertNotIn("KL University",html)
+        self.assertNotIn("B.Tech",html)
+        self.assertIn('id="portfolio-language"',html)
+        self.assertEqual(html.count("<option value="),7)
+        self.assertNotIn("docs.google.com/spreadsheets",html)
     def test_mobile_and_reduced_motion_css(self):
         css=(ROOT/"dist/assets/studio-pro.css").read_text();self.assertIn("@media(max-width:730px)",css);self.assertIn("prefers-reduced-motion",css);self.assertIn("focus-visible",css);self.assertIn("grid-template-columns:1fr",css)
 if __name__=="__main__":unittest.main()
