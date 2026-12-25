@@ -8,13 +8,13 @@
     "summary": "An unofficial Netflix-style browsing experience with 24 real short motion previews, cinematic photography, profile-local watchlists, search and playback resume.",
     "audience": "Streaming product and media-library exploration.",
     "problem": "A streaming interface needs discovery, player controls, profile selection and reliable progress, not just a catalog.",
-    "solution": "The live Netflix Clone is a standalone browser edition. The separate original-branded Afterglow Cinema source runs on a local Python/SQLite backend and adds persistent authentication, profile-scoped activity, episodic catalog and protected playback.",
+    "solution": "The live Netflix Clone is a standalone browser edition. The independent Netflix Clone full-stack source runs on a local Python/SQLite backend and adds persistent authentication, profile-scoped activity, episodic catalog and protected playback.",
     "features": [
       "24 distinct playable eight-second silent previews and 48 licensed photographic artwork crops",
-      "Rotating hero, searchable catalog, genre and sort filters, title details and local recommendations",
-      "Browser-local profile chooser, My List, likes and playback resume",
+      "Rotating hero, searchable catalog, combined discovery filters, title details and local recommendations",
+      "Browser-local profiles, My List, likes, activity, playback resume and workspace backup",
       "Native playback with seek, fullscreen and picture-in-picture where supported",
-      "Separate local Afterglow Cinema backend with real accounts, profile data, protected playback and administrative workflows"
+      "Separate local Netflix Clone backend with real accounts, profile data, protected playback and administrative workflows"
     ],
     "stack": [
       "Python",
@@ -24,8 +24,8 @@
       "HTML video"
     ],
     "challenge": "Persist playback state and keep the browser-only showcase distinct from real account-scoped backend storage.",
-    "verification": "All 24 local MP4 files were independently decoded. The public static edition passed actual Chrome project-path playback and six-width layout checks (360, 390, 768, 1024, 1440 and 1920 px), including profile selection and title details; 80 unique resource paths returned HTTP 200 during the exact project-path audit. The live public URL was subsequently checked. Separate local backend tests verified real authenticated accounts, profile isolation, protected media and administration.",
-    "scope": "Unofficial demonstration, not affiliated with Netflix. All playable media is short silent original animation or a licensed-photo motion edit; real-title references are metadata only. No commercial films, full-length episodes, DRM, paid subscriptions or Netflix login. The live demo stores sample data in the browser. The separate original-branded Afterglow Cinema Python/SQLite backend runs locally and is not publicly deployed.",
+    "verification": "All 24 local MP4 files were independently decoded. The public static edition passed actual Chrome project-path playback and seven-width layout checks (360, 390, 430, 768, 1024, 1440 and 1920 px), including profile selection and title details; 80 unique resource paths returned HTTP 200 during the exact project-path audit. The live public URL was subsequently checked. 68 local regression test groups verified real authenticated accounts, profile isolation, protected media and administration.",
+    "scope": "Unofficial demonstration, not affiliated with Netflix. All playable media is short silent original animation or a licensed-photo motion edit; real-title references are metadata only. No commercial films, full-length episodes, DRM, paid subscriptions or Netflix login. The live demo stores sample data in the browser. The separate Netflix Clone Python/SQLite backend runs locally and is not publicly deployed.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
@@ -47,7 +47,7 @@
     "local_demo": null,
     "local_demo_label": null,
     "proof_label": "Media & browser verified",
-    "local_setup": "Afterglow Cinema · Python + SQLite · run locally with python server.py",
+    "local_setup": "Netflix Clone · Python + SQLite · run locally with start_windows.bat",
     "demo_label": "Browser-local demo"
   },
   {
