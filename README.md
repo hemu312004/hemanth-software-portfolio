@@ -7,8 +7,9 @@ Digital products, built end to end. Selected full-stack projects with working br
 | Netflix Clone (unofficial) | [Python + SQLite](https://github.com/hemu312004/afterglow-cinema) | [Browser-local demo](https://hemu312004.github.io/afterglow-cinema/) |
 | Aerivel Studio | [FastAPI + SQLite](https://github.com/hemu312004/aerivel-store) | [Browser-local demo](https://hemu312004.github.io/aerivel-store/) |
 | Ember Table | [Python + SQLite](https://github.com/hemu312004/ember-table) | [Browser-local demo](https://hemu312004.github.io/ember-table/) |
+| Kiyori Atelier | [Python + SQLite](projects/kiyori-atelier/) | [Seven-language browser demo](https://hemu312004.github.io/hemanth-software-portfolio/demos/kiyori-atelier/) |
 
-Independent AI-assisted portfolio projects; fictional demo data, not client work. Gallery imagery is credited project artwork: licensed Pexels photography for Netflix Clone and Aerivel, original synthetic imagery for Ember Table. These are not screenshots or real products or venues. See the photo credits in src/static/NOTICES.txt. The linked browser-local demos are deployed; the separate full-stack backends run locally and are not publicly deployed. Individual case studies describe the observed tests and remaining limits.
+Independent AI-assisted portfolio projects; fictional demo data, not client work. Gallery imagery is credited project artwork: licensed Pexels photography for Netflix Clone and Aerivel, original synthetic imagery for Ember Table and Kiyori Atelier. These are not screenshots or real products or venues. See the photo credits in src/static/NOTICES.txt. The linked browser-local demos are deployed; the separate full-stack backends run locally and are not publicly deployed. Individual case studies describe the observed tests and remaining limits.
 
 ## Local portfolio
 

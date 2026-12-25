@@ -150,5 +150,52 @@
     "proof_label": "Backend transaction tests passed",
     "local_setup": "Python 3.10+ · SQLite · python app.py · local staff password from console",
     "demo_label": "Browser-local demo"
+  },
+  {
+    "slug": "kiyori-atelier",
+    "title": "Kiyori Atelier",
+    "category": "FLAGSHIP · LOCALIZATION & TOURISM",
+    "state": "Live",
+    "status_detail": "Seven languages · live booking and staff demo",
+    "summary": "A premium Kyoto cultural-experience business website with seven fully localized interfaces, live availability, sample bookings, cancellation and a staff workspace.",
+    "audience": "Tourism, hospitality and small businesses serving international visitors in Japan.",
+    "problem": "International guests need to understand a service, confirm the correct Japan-time slot and book without miscommunication. Staff need reliable availability and booking records.",
+    "solution": "An editorial responsive website offers seven translations, localized yen totals and a real booking database; the public edition demonstrates the complete customer journey in browser-local storage.",
+    "features": [
+      "Japanese, English, German, French, Simplified Chinese, Korean and Spanish with persistent language selection and localized text, date and currency formatting",
+      "Three cultural experience offerings with availability and JPY price totals",
+      "Sample reservation, private cancellation key and authenticated local staff workspace",
+      "SQLite transactions enforce per-session capacity and server-authoritative prices; idempotent retries and check-in states"
+    ],
+    "stack": [
+      "Python",
+      "SQLite",
+      "JavaScript",
+      "HTML/CSS",
+      "i18n"
+    ],
+    "challenge": "Keep every UI label, price presentation and booking workflow consistent across seven languages while enforcing server-side availability.",
+    "verification": "Seven real local HTTP/SQLite test groups passed: cancellation, concurrent capacity, idempotency and price checks, staff authentication, validation, persistence and translation completeness. The deployed browser edition was verified through all seven language switches, five image placements, sample booking, capacity decrement, staff list, cancellation, capacity restoration and reload persistence.",
+    "scope": "Fictional Kyoto atelier concept; no real reservations, payments or venues. The public browser edition uses local storage, not a shared backend. The separate Python/SQLite backend is loopback-only and not publicly deployed. Imagery is original generated concept photography, not the real business.",
+    "artwork": [
+      "assets/artwork/kiyori-hero.webp",
+      "assets/artwork/kiyori-tea.webp",
+      "assets/artwork/kiyori-clay.webp"
+    ],
+    "artwork_alt": [
+      "Original concept image of Kyoto machiya tea room",
+      "Original concept image of matcha preparation",
+      "Original concept image of pottery workshop"
+    ],
+    "demo_url": "https://hemu312004.github.io/hemanth-software-portfolio/demos/kiyori-atelier/",
+    "repo_url": "https://github.com/hemu312004/hemanth-software-portfolio/tree/main/projects/kiyori-atelier",
+    "repo_verified": true,
+    "demo_verified": true,
+    "live_verified_at": "2026-12-25T07:16:00Z",
+    "local_demo": null,
+    "local_demo_label": null,
+    "proof_label": "Seven local test groups passed",
+    "local_setup": "Python 3.10+ · SQLite · python app.py · local staff password from console",
+    "demo_label": "Browser-local demo"
   }
 ]

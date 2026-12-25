@@ -24,3 +24,5 @@ The films, product concepts and demo records are fictional. Software, photograph
 Ember Table original synthetic editorial imagery:
 - ember-room.webp, ember-pizza.webp, ember-salmon.webp copied unchanged from project source interior.webp, pizza.webp, salmon.webp. Original OpenAI ImageGen fictional concepts, not actual merchant photos, dishes or venue.
 Original project credit: https://github.com/hemu312004/ember-table
+
+Kiyori Atelier: original generated architectural and craft concept photography. Fictional atelier, not a real venue.

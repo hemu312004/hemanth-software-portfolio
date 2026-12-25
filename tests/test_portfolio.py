@@ -95,6 +95,13 @@ class PortfolioTest(unittest.TestCase):
         with self.assertRaises(ValueError):build.validate(bad,profile)
         bad=dict(projects[0],variant_url="https://example.com",variant_verified=False)
         with self.assertRaises(ValueError):build.validate(bad,profile)
+    def test_kiyori_demo_and_source(self):
+        _,projects=build.read_metadata()
+        k=next(p for p in projects if p["slug"]=="kiyori-atelier")
+        home=self.pages[(ROOT/"dist/index.html").resolve()]
+        self.assertIn(k["demo_url"],home.hrefs);self.assertIn(k["repo_url"],home.hrefs)
+        for p in (ROOT/"projects/kiyori-atelier/public").rglob("*"):
+            if p.is_file():self.assertEqual(p.read_bytes(),(ROOT/"src/static/demos/kiyori-atelier"/p.relative_to(ROOT/"projects/kiyori-atelier/public")).read_bytes())
     def test_status_disclosures_no_placeholder_links(self):
         home=(ROOT/"dist/index.html").read_text();self.assertIn("Licensed cinematic concept photography",home);self.assertIn("Licensed illustrative product photography",home);self.assertNotIn("More applications",home);self.assertNotIn('href="#"',home);self.assertNotIn("Inventory Quality Desk",home);self.assertNotIn("SalesLab",home)
         for path in self.files:
@@ -104,10 +111,10 @@ class PortfolioTest(unittest.TestCase):
         for path in self.files:
             txt=path.read_text().lower()
             for name in retired:self.assertNotIn(name,txt)
-        self.assertFalse((ROOT/"src/static/demos").exists())
-        self.assertFalse((ROOT/"dist/demos").exists())
+        self.assertTrue((ROOT/"src/static/demos/kiyori-atelier/index.html").exists())
+        self.assertTrue((ROOT/"dist/demos/kiyori-atelier/index.html").exists())
         self.assertEqual(len(list((ROOT/"dist/projects").glob("*.html"))),len(build.read_metadata()[1]))
-        self.assertIn(len(build.read_metadata()[1]),(2,3))
+        self.assertIn(len(build.read_metadata()[1]),(2,3,4))
     def test_mobile_and_reduced_motion_css(self):
         css=(ROOT/"dist/assets/studio-pro.css").read_text();self.assertIn("@media(max-width:730px)",css);self.assertIn("prefers-reduced-motion",css);self.assertIn("focus-visible",css);self.assertIn("grid-template-columns:1fr",css)
 if __name__=="__main__":unittest.main()
