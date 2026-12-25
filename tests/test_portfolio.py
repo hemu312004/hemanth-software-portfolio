@@ -98,7 +98,7 @@ class PortfolioTest(unittest.TestCase):
     def test_status_disclosures_no_placeholder_links(self):
         home=(ROOT/"dist/index.html").read_text();self.assertIn("Licensed cinematic concept photography",home);self.assertIn("Licensed illustrative product photography",home);self.assertNotIn("More applications",home);self.assertNotIn('href="#"',home);self.assertNotIn("Inventory Quality Desk",home);self.assertNotIn("SalesLab",home)
         for path in self.files:
-            txt=path.read_text().lower();self.assertEqual(txt.count("independent ai-assisted portfolio projects; fictional demo data, not client work"),1);self.assertNotIn("lorem ipsum",txt);self.assertNotIn("personal review and reproduction by hemanth remain pending",txt);self.assertNotRegex(txt,r"\b(?:confidential employer project|client testimonial placeholder|fake client review)\b")
+            txt=path.read_text().lower();self.assertEqual(txt.count("independent portfolio projects; sample data, not client work"),1);self.assertNotIn("lorem ipsum",txt);self.assertNotIn("personal review and reproduction by hemanth remain pending",txt);self.assertNotRegex(txt,r"\b(?:confidential employer project|client testimonial placeholder|fake client review)\b")
     def test_retired_content_removed(self):
         retired=("quotestudio","workflowdesk","appointment-booking-api","reconcilelab","slotwise","quote-studio")
         for path in self.files:

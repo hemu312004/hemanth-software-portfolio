@@ -126,7 +126,7 @@
     ],
     "challenge": "Use atomic database transactions to enforce seating capacity and prevent overselling, while keeping guest records isolated from staff-only workflows.",
     "verification": "Seven real localhost HTTP/SQLite test groups passed, covering concurrent capacity, inventory rules, exact accounting, duplicate-request handling, kitchen transitions, guest/staff isolation, CSRF enforcement and persistence across server restart. Static browser adapter regression passed; the live public browser edition passed menu filtering, cart and sample order, simulated kitchen transition and cancellation/restock, seat reservation and cancellation, and activity persistence after reload. All six self-hosted images loaded.",
-    "scope": "Fictional restaurant concept. No actual food orders, reservations, payments, messages or personal details. Seat availability represents 30-minute modeled seating capacity, not physical table layout or occupancy. The public browser edition uses browser-local storage and simulated staff mode; the separate Python/SQLite backend is loopback-only and not publicly deployed. Imagery is original AI-generated illustrative artwork, not a real restaurant or dishes.",
+    "scope": "Fictional restaurant concept. No actual food orders, reservations, payments, messages or personal details. Seat availability represents 30-minute modeled seating capacity, not physical table layout or occupancy. The public browser edition uses browser-local storage and simulated staff mode; the separate Python/SQLite backend is loopback-only and not publicly deployed. Imagery is original illustrative artwork, not a real restaurant or dishes.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
@@ -136,9 +136,9 @@
       "assets/artwork/ember-salmon.webp"
     ],
     "artwork_alt": [
-      "Original synthetic illustration of the fictional Ember Table dining room",
-      "Original synthetic pizza dish concept",
-      "Original synthetic salmon dish concept"
+      "Original illustrative restaurant interior for Ember Table",
+      "Original pizza dish illustration",
+      "Original salmon dish illustration"
     ],
     "demo_url": "https://hemu312004.github.io/ember-table/",
     "repo_url": "https://github.com/hemu312004/ember-table",
