@@ -1,6 +1,7 @@
 """Generate a dependency-free static portfolio. Run from the repository directory."""
 from __future__ import annotations
 import html
+from datetime import datetime
 import json
 import re
 import shutil
@@ -13,6 +14,8 @@ DIST=ROOT/"dist"
 STATES={"Source published":"ready","Source ready":"ready","In development":"pending","Live":"ready","Verified":"ready"}
 def e(value):
     return html.escape(str(value),quote=True)
+def display_date(value):
+    return datetime.fromisoformat(value.replace("Z","+00:00")).strftime("%d %B %Y").lstrip("0")
 def link_url(url):
     if not isinstance(url,str):
         raise ValueError("Expected a URL string")
@@ -73,7 +76,7 @@ def read_metadata():
 def logo(base):
     return f'<a class="brand" href="{base}index.html"><img src="{base}assets/mark.svg" class="brand-mark" alt="" width="40" height="40"><span class="brand-text">Hemanth Nag<small>Software developer</small></span></a>'
 def header(base):
-    return f'<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner">{logo(base)}<nav class="nav" aria-label="Primary"><a href="{base}index.html#work">Work</a><a href="{base}index.html#services">Services</a><a href="{base}index.html#about">About</a><a href="{base}index.html#contact">Contact</a></nav></div></header>'
+    return f'<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner">{logo(base)}<nav class="nav" aria-label="Primary"><a href="{base}index.html#work">Work</a><a href="{base}index.html#services">Services</a><a href="{base}index.html#about">About</a><a href="{base}index.html#contact">Explore</a></nav></div></header>'
 def footer(base):
     return f'<footer class="site-footer"><div class="container footer-inner"><span>© Hemanth Nag · Independent software portfolio</span><a href="{base}index.html#top">Back to top</a></div></footer>'
 def document(title,desc,content,base=""):
@@ -92,24 +95,24 @@ def diagram(slug):
 def media(p,base):
     if p.get("screenshot"):
         return f'<div class="project-media image"><img src="{base}{e(p["screenshot"])}" alt="{e(p["screenshot_alt"])}" loading="lazy"><span class="media-note">{e(p["screenshot_kind"])}</span></div>'
-    return f'<div class="project-media">{diagram(p["slug"])}<span class="media-note">Concept diagram</span></div>'
+    return f'<div class="project-media art-{e(p["slug"])}">{diagram(p["slug"])}<span class="media-note">Concept diagram</span></div>'
 def chips(p):
     return f'<ul class="tech-list" aria-label="Technologies used">{"".join(f"<li>{e(x)}</li>" for x in p["stack"])}</ul>' if p["stack"] else ""
 def badges(p):
     return f'<span class="category">{e(p["category"])}</span><span class="status {STATES[p["state"]]}">{e(p["state"])}</span>'
 def verified_links(p, base=""):
     a=[]
-    if p.get("local_demo"):
-        a.append(f'<a href="{base}{e(p["local_demo"])}">{e(p.get("local_demo_label") or "Bundled demo")}</a>')
+    if p.get("local_demo") and not (p.get("demo_url") or p.get("showcase_url")):
+        a.append(f'<a class="work-action" href="{base}{e(p["local_demo"])}">Local demo</a>')
     if p.get("demo_url"):
-        a.append(f'<a href="{link_url(p["demo_url"])}">Live demo</a>')
+        a.append(f'<a class="work-action" href="{link_url(p["demo_url"])}">Live demo</a>')
     if p.get("showcase_url"):
-        a.append(f'<a href="{link_url(p["showcase_url"])}">Public read-only showcase</a>')
+        a.append(f'<a class="work-action" href="{link_url(p["showcase_url"])}">Read-only showcase</a>')
     if p.get("repo_url"):
-        a.append(f'<a href="{link_url(p["repo_url"])}">Source repository</a>')
+        a.append(f'<a href="{link_url(p["repo_url"])}">Source code</a>')
     return "".join(a)
 def card(p, featured=False):
-    return f'<article class="project-card{" featured" if featured else ""}">{media(p,"")}<div class="card-body"><div class="card-top">{badges(p)}</div><div><h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p></div>{chips(p)}<p class="status-note">{e(p["status_detail"])}</p><div class="card-links"><a href="projects/{e(p["slug"])}.html" aria-label="Read case study: {e(p["title"])}">Case study</a>{verified_links(p)}</div></div></article>'
+    return f'<article class="project-card{" featured" if featured else ""}">{media(p,"")}<div class="card-body"><div class="card-top">{badges(p)}</div><div><h3>{e(p["title"])}</h3><p>{e(p["summary"])}</p></div>{chips(p)}<div class="project-proof"><span>{e(p.get("proof_label") or "Verification")}</span><strong>{e(p["status_detail"])}</strong></div><div class="card-links">{verified_links(p)}<a href="projects/{e(p["slug"])}.html" aria-label="Read case study: {e(p["title"])}">Case study</a></div></div></article>'
 def contact_actions(profile):
     links=[]
     if profile.get("contact_url") and profile.get("contact_label"):
@@ -123,29 +126,26 @@ def contact_actions(profile):
         links.append('<a class="button secondary" href="#work">Explore my work</a>')
     return "".join(links)
 def home(profile,projects):
-    learning="".join(f'<article class="learning-card"><a href="{link_url(item["url"])}">{e(item["title"])}</a><p>{e(item["description"])}</p></article>' for item in profile["earlier_work"])
-    contact_ready=any(profile.get(k) for k in ("contact_url","contact_email","github_profile","linkedin_profile"))
-    contact_text="Tell me about the task, your current process and the result you need. A clear small scope is the best place to start." if contact_ready else "I’m preparing a separate software portfolio focused on automation, data tools and useful business applications. Browse the project case studies to see their scope and current verification status."
     return f'''<main id="main">
 <section class="hero" aria-labelledby="hero-heading"><div class="container hero-grid">
-<div class="hero-content"><p class="overline">{e(profile["location"])} · Software developer</p><h1 id="hero-heading">Practical software <span>for everyday business problems.</span></h1><p class="hero-lead">I’m {e(profile["name"])}. {e(profile["summary"])}</p><div class="button-row"><a class="button primary" href="#work">Explore projects</a><a class="button secondary" href="#services">See services</a></div></div>
-<aside class="hero-aside" aria-label="Development focus"><p class="overline">Development focus</p><h2>Simple tools.<br>Reliable workflows.</h2><p>Focused on software that is understandable, useful, and straightforward to maintain.</p><ul class="focus-lines"><li><strong>Automation</strong><span>Python · structured data</span></li><li><strong>Web applications</strong><span>Responsive interfaces</span></li><li><strong>Reporting</strong><span>Validation · clear metrics</span></li></ul></aside></div></section>
-<section id="work" class="section"><div class="container"><div class="section-heading"><div><p class="overline">Independent projects</p><h2>Selected work</h2></div><p>Demonstration projects exploring real business workflows. Every case study identifies its data, implementation status and verification limits.</p></div><div class="featured-grid">{''.join(card(p,True) for p in projects[:2])}</div><div class="project-grid">{''.join(card(p) for p in projects[2:])}</div><p class="fineprint">Concept diagrams describe the project scope, not application screenshots. Bundled demos are local implementations; the booking API showcase is read-only. All six direct source repositories are available. Five public interactive web demos passed scoped browser smoke checks. Slotwise’s public read-only showcase was separately verified; the shared writable API remains undeployed. These are independent, AI-assisted practice projects, not commercial client work; Hemanth’s personal source review and reproduction of the new demos remain pending.</p></div></section>
-<section id="services" class="section"><div class="container split"><div><p class="overline">Services & focus</p><h2>Useful solutions, clear scope.</h2><p class="muted">I focus on small software systems for practical, repeatable workflows. Each project starts with a specific problem, concrete inputs and a clear definition of done.</p></div><div class="service-list"><article class="service"><div><p class="service-mark">Automation</p><h3>Python data workflows</h3></div><p>Transform CSV and spreadsheet exports into useful outputs with validation, exception reporting and reusable scripts.</p></article><article class="service"><div><p class="service-mark">Reporting</p><h3>Interactive dashboards</h3></div><p>Explore business records using understandable metrics, filters, charts and exports built around the way users make decisions.</p></article><article class="service"><div><p class="service-mark">Web applications</p><h3>Focused business utilities</h3></div><p>Design responsive tools for common operations, with clear validation, error states and practical documentation.</p></article></div></div></section>
-<section id="about" class="section"><div class="container"><div class="section-heading"><div><p class="overline">About me</p><h2>Curious by nature.<br>Practical by design.</h2></div><p>Software skills developed through coursework, independent practice and progressively more realistic projects.</p></div><div class="about-grid"><article class="panel"><h3>My background</h3><p>{e(profile["about"])}</p><p>{e(profile["approach"])}</p><div class="edu"><strong>{e(profile["education"])}</strong><span>Final CGPA: {e(profile["cgpa"])}</span></div></article><article class="panel"><h3>Technical background</h3><ul class="skills"><li><strong>Programming</strong><span>Python, Java, C, JavaScript</span></li><li><strong>Web fundamentals</strong><span>HTML, CSS, responsive browser interfaces</span></li><li><strong>Data & ML practice</strong><span>pandas, NumPy, scikit-learn, TensorFlow, Keras</span></li><li><strong>Development workflow</strong><span>Git, GitHub, VS Code, Eclipse, documentation</span></li></ul></article></div>{f'<h3 style="margin-top:2.2rem">Earlier software learning</h3><p class="muted">Practice repositories provide context for programming foundations; they are not counted as new business-focused portfolio projects.</p><div class="learning-list">{learning}</div>' if learning else ""}</div></section>
-<section id="contact" class="section contact"><div class="container contact-grid"><div><p class="overline">Next step</p><h2>Build something useful.</h2><p>{e(contact_text)}</p></div><div class="contact-actions">{contact_actions(profile)}</div></div></section>
+<div class="hero-content"><p class="overline">{e(profile["name"])} — {e(profile["location"])}</p><h1 id="hero-heading">Software for <span>the workday.</span></h1><p class="hero-lead">{e(profile["summary"])}</p><div class="button-row"><a class="button primary" href="#work">View projects</a><a class="button secondary" href="#services">What I do</a></div></div>
+<aside class="hero-aside" aria-label="Software areas"><div class="hero-visual"><svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g fill="none" stroke="#697c91" stroke-width="1.5"><rect x="14" y="22" width="112" height="126" rx="12"/><path d="M36 49h68m-68 17h68m-68 17h45m-45 17h68m-68 17h51"/><path d="M127 84h87m-16-10 16 10-16 10"/><rect x="215" y="22" width="111" height="126" rx="12"/></g><g fill="#88d3c5"><rect x="235" y="92" width="15" height="35" rx="3"/><rect x="257" y="72" width="15" height="55" rx="3"/><rect x="279" y="51" width="15" height="76" rx="3"/></g><circle cx="169" cy="84" r="20" fill="#3a726f"/><path d="m161 84 6 6 11-13" fill="none" stroke="#e7faf6" stroke-width="3" stroke-linecap="round"/></svg></div><p class="overline">From records to results</p><h2>Less manual work.<br>More useful information.</h2><p>Automation, data and interfaces that work together.</p></aside></div></section>
+<section id="work" class="section projects-section"><div class="container"><div class="section-heading"><div><p class="overline">Portfolio</p><h2>Selected projects</h2></div><p>Explore the working demos, read the code and see how each application was tested.</p></div><div class="featured-grid">{''.join(card(p,True) for p in projects[:2])}</div><div class="project-grid">{''.join(card(p) for p in projects[2:])}</div><p class="project-note">Independent AI-assisted portfolio projects; fictional demo data, not client work. Project illustrations are not screenshots.</p></div></section>
+<section id="services" class="section services-section"><div class="container split"><div><p class="overline">Software focus</p><h2>What I work on</h2><p class="muted">Small, purposeful applications for business workflows.</p></div><div class="service-list"><article class="service"><div><h3>Automate repetitive tasks</h3></div><p>Python scripts, CSV validation and useful exception reports.</p></article><article class="service"><div><h3>Make data easier to explore</h3></div><p>Responsive dashboards, filters, understandable charts and exports.</p></article><article class="service"><div><h3>Build business tools</h3></div><p>Focused browser applications for quotations, milestones, and operational workflows.</p></article></div></div></section>
+<section id="about" class="section"><div class="container"><div class="section-heading"><div><p class="overline">About</p><h2>Hi, I’m Hemanth.</h2></div></div><div class="about-grid"><article class="panel"><h3>Background</h3><p>{e(profile["about"])}</p><p>{e(profile["approach"])}</p><div class="edu"><strong>{e(profile["education"])}</strong><span>CGPA: {e(profile["cgpa"])}</span></div></article><article class="panel"><h3>Technical background</h3><ul class="skills"><li><strong>Programming</strong><span>Python, Java, C, JavaScript</span></li><li><strong>Web</strong><span>HTML, CSS, responsive interfaces</span></li><li><strong>Data & ML practice</strong><span>pandas, NumPy, scikit-learn, TensorFlow, Keras</span></li><li><strong>Tools</strong><span>Git, GitHub, VS Code, Eclipse</span></li></ul></article></div></div></section>
+<section id="contact" class="section contact"><div class="container contact-grid"><div><p class="overline">Explore</p><h2>Take a look at the code.</h2><p>Every project includes a public source repository and a concise case study. The demos are free to explore.</p></div><div class="contact-actions">{contact_actions(profile)}</div></div></section>
 </main>'''
 def detail(p,profile):
     links=[]
-    if p.get("local_demo"):
-        links.append(f'<a class="button secondary" href="../{e(p["local_demo"])}">{e(p.get("local_demo_label") or "Open bundled demo")}</a>')
     if p.get("demo_url"):
         links.append(f'<a class="button primary" href="{link_url(p["demo_url"])}">Open live demo</a>')
     if p.get("showcase_url"):
         links.append(f'<a class="button primary" href="{link_url(p["showcase_url"])}">Public read-only showcase</a>')
     if p.get("repo_url"):
-        links.append(f'<a class="button secondary" href="{link_url(p["repo_url"])}">View source repository</a>')
-    return f'''<main id="main"><section class="detail-hero"><div class="container"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Projects</a> / <span aria-current="page">{e(p["title"])}</span></nav><div class="detail-grid"><div><div class="detail-top">{badges(p)}</div><h1>{e(p["title"])}</h1><p class="detail-summary">{e(p["summary"])}</p><p class="detail-status">{e(p["status_detail"])}</p>{chips(p)}{f'<div class="detail-links">{"".join(links)}</div>' if links else ''}</div>{media(p,"../")}</div></div></section><section class="detail-main" aria-label="Case study details"><div class="container"><div class="detail-panels"><article class="panel"><h2>User and problem</h2><p><strong>Intended users:</strong> {e(p["audience"])}</p><p>{e(p["problem"])}</p></article><article class="panel"><h2>Solution</h2><p>{e(p["solution"])}</p></article><article class="panel"><h2>Functions and scope</h2><ul>{"".join(f"<li>{e(f)}</li>" for f in p["features"])}</ul></article><article class="panel"><h2>Technical challenge</h2><p>{e(p["challenge"])}</p></article></div><article class="panel detail-wide"><h2>Testing and availability</h2><p>{e(p["verification"])}</p><div class="scope"><p>{e(p["scope"])}</p>{"<p>Live URL verified: "+e(p["live_verified_at"])+"</p>" if p.get("live_verified_at") else ""}</div></article><div class="detail-bottom"><a class="button secondary" href="../index.html#work">All project case studies</a></div></div></section></main>'''
+        links.append(f'<a class="button secondary" href="{link_url(p["repo_url"])}">View source code</a>')
+    if p.get("local_demo"):
+        links.append(f'<a class="text-link" href="../{e(p["local_demo"])}">Bundled demo</a>')
+    return f'''<main id="main"><section class="detail-hero"><div class="container"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html#work">Projects</a> / <span aria-current="page">{e(p["title"])}</span></nav><div class="detail-grid"><div><div class="detail-top">{badges(p)}</div><h1>{e(p["title"])}</h1><p class="detail-summary">{e(p["summary"])}</p><p class="detail-status">{e(p["status_detail"])}</p>{chips(p)}{f'<div class="detail-links">{"".join(links)}</div>' if links else ''}</div>{media(p,"../")}</div></div></section><section class="detail-main" aria-label="Case study details"><div class="container"><div class="detail-panels"><article class="panel"><h2>The problem</h2><p><strong>For:</strong> {e(p["audience"])}</p><p>{e(p["problem"])}</p></article><article class="panel"><h2>Solution</h2><p>{e(p["solution"])}</p></article><article class="panel"><h2>What it does</h2><ul>{"".join(f"<li>{e(f)}</li>" for f in p["features"])}</ul></article><article class="panel"><h2>Technical detail</h2><p>{e(p["challenge"])}</p></article></div><article class="panel detail-wide"><h2>Testing</h2><p>{e(p["verification"])}</p><div class="scope"><p><strong>Limits.</strong> {e(p["scope"])}</p>{"<p>Public demo checked "+e(display_date(p["live_verified_at"]))+".</p>" if p.get("live_verified_at") else ("<p>Public showcase checked "+e(display_date(p["showcase_verified_at"]))+".</p>" if p.get("showcase_verified_at") else "")}</div></article><p class="project-note">Independent AI-assisted portfolio projects; fictional demo data, not client work.</p><div class="detail-bottom"><a class="button secondary" href="../index.html#work">All project case studies</a></div></div></section></main>'''
 def main():
     profile,projects=read_metadata()
     (DIST/"assets").mkdir(parents=True,exist_ok=True)

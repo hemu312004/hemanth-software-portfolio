@@ -122,7 +122,7 @@ class PortfolioTest(unittest.TestCase):
     def test_status_disclosures_no_placeholder_links(self):
         home=(ROOT/"dist/index.html").read_text()
         self.assertIn("Concept diagram",home)
-        self.assertIn("not commercial client work",home)
+        self.assertIn("fictional demo data, not client work",home)
         self.assertNotIn('href="#"',home)
         self.assertIn("Live demo",home)
         slotwise=(ROOT/"dist/projects/appointment-booking-api.html").read_text()
@@ -131,6 +131,8 @@ class PortfolioTest(unittest.TestCase):
         for p in self.files:
             txt=p.read_text().lower()
             self.assertNotIn("lorem ipsum",txt)
+            self.assertNotIn("personal review and reproduction by hemanth remain pending",txt)
+            self.assertEqual(txt.count("independent ai-assisted portfolio projects; fictional demo data, not client work"),1)
             self.assertNotRegex(txt,r"\b(?:confidential employer project|client testimonial placeholder|fake client review)\b")
     def test_bundled_demo_files(self):
         profile, projects=build.read_metadata()

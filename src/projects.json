@@ -1,19 +1,19 @@
 [
   {
     "slug": "inventory-csv-cleaner",
-    "title": "Inventory CSV Cleaner",
+    "title": "Inventory Quality Desk",
     "category": "DATA AUTOMATION",
     "state": "Live",
-    "status_detail": "9 CLI tests + 7 JS groups; public sample/flagged-view smoke passed",
-    "summary": "Turn inconsistent inventory exports into clean, usable data, with deterministic validation and a separate review report for rejected records.",
-    "audience": "Small operations teams reconciling inventory files.",
-    "problem": "Spreadsheet imports are difficult to trust when they contain duplicates, invalid fields or conflicting product records.",
-    "solution": "The separately hardened Python CLI normalizes and validates CSV rows and writes clean/reject outputs. The bundled Inventory Quality Desk is a JavaScript browser-local port with the same documented sample semantics; it is not Python running in the browser.",
+    "status_detail": "11 sample rows \u00b7 4 accepted \u00b7 7 flagged",
+    "summary": "Clean inconsistent inventory exports, flag invalid records and download a transparent exception report.",
+    "audience": "Operations teams reviewing spreadsheet exports.",
+    "problem": "Duplicates, malformed values and conflicting SKUs can undermine stock records.",
+    "solution": "A Python CLI and a JavaScript browser tool share documented sample behavior. Each separates valid records from exceptions without changing the original file.",
     "features": [
-      "Strict CSV parsing and field validation",
+      "CSV parsing and input validation",
       "Duplicate and conflict detection",
-      "Browser-local file upload and two result downloads",
-      "Separate reusable Python command-line workflow"
+      "Accepted-record and exception exports",
+      "Reusable Python CLI"
     ],
     "stack": [
       "Python",
@@ -22,9 +22,9 @@
       "CSS",
       "CSV"
     ],
-    "challenge": "Preserve trustworthy records and exact monetary totals, flag conflicts and invalid input explicitly, and minimize spreadsheet formula-injection risk in exported data.",
-    "verification": "9 hardened Python CLI tests and 7 JavaScript scenario groups passed, including documented sample parity. In a real browser smoke test the fictional sample displayed 11 input rows, 4 accepted, 7 flagged and accepted stock value 60.75; the flagged view showed duplicate/conflict reasons. A native Cleaned CSV download was opened and contained 4 data rows with the expected headers. Actual user-file upload, rejected-row download, mobile layout, arbitrary malformed/Unicode parity and additional public interaction coverage remain unverified. Public browser: fictional sample 11 input, 4 accepted, 7 flagged; Flagged view showed seven rows. Public smoke is limited to these observed flows; it is not a full end-to-end or cross-device validation.",
-    "scope": "Independent AI-assisted practice project; all starter data is fictional. Not client work or a stock adjustment system. Personal review and reproduction by Hemanth remain pending.",
+    "challenge": "Preserve exact monetary values and flag ambiguous records rather than guessing.",
+    "verification": "9 CLI tests and 7 JavaScript test groups passed. The public sample showed 11 inputs and seven flagged rows. The earlier browser export check yielded four accepted CSV rows with the expected headers.",
+    "scope": "Browser-local processing. User-file upload, rejected CSV download, mobile and unusual malformed/Unicode inputs need further checks.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
@@ -34,32 +34,33 @@
     "demo_verified": true,
     "live_verified_at": "2026-12-25T00:56:48Z",
     "local_demo": "demos/inventory-quality-desk/index.html",
-    "local_demo_label": "Bundled browser demo"
+    "local_demo_label": "Bundled browser demo",
+    "proof_label": "Sample validation"
   },
   {
     "slug": "sales-analytics-dashboard",
-    "title": "SalesLab \u00b7 Sales Analytics Dashboard",
-    "category": "ANALYTICS & REPORTING",
+    "title": "SalesLab",
+    "category": "REPORTING & ANALYTICS",
     "state": "Live",
-    "status_detail": "7 logic tests; public dashboard/filter smoke passed",
-    "summary": "Make sales activity easier to explore with interactive filters, clear trends, key metrics and exportable records.",
-    "audience": "Small business owners and analysts reviewing sales records.",
-    "problem": "Raw transaction rows make it difficult to compare sales across time, categories and regions.",
-    "solution": "An offline, browser-based dashboard summarizes a clearly labelled synthetic order dataset using metrics, charts, filters, search, pagination and CSV export.",
+    "status_detail": "72 synthetic orders \u00b7 $10,024.40 gross",
+    "summary": "Explore sales by month, region and category, then export the filtered transactions.",
+    "audience": "Small business owners and analysts.",
+    "problem": "Raw order rows make trends and comparisons difficult to see.",
+    "solution": "A responsive dashboard derives metrics, charts, tables and export rows from the same filtered dataset.",
     "features": [
-      "Four headline metrics",
-      "Date/category/region filtering",
-      "Interactive charts and search",
-      "CSV export of filtered records"
+      "Four key sales metrics",
+      "Interactive time, category and region filters",
+      "Search and paginated orders",
+      "Filtered CSV download"
     ],
     "stack": [
       "HTML",
       "CSS",
       "JavaScript"
     ],
-    "challenge": "Keep the totals, chart series and exported rows consistent with the same active filters.",
-    "verification": "7 JavaScript logic scenario groups passed after independent CSV hardening. In a real browser, the hardened runtime displayed 72 fictional orders and gross revenue $10,024.40. January filtering showed 12 orders and $1,160.20; the native CSV download was opened and contained 12 data rows with expected headers. Reset restored 72 orders. Full mobile layout, complete cross-browser coverage and additional public interaction coverage remain unverified. Public browser: initial 72 fictional orders and $10,024.40 gross revenue; January filter displayed 12 records. Public smoke is limited to these observed flows; it is not a full end-to-end or cross-device validation.",
-    "scope": "Independent AI-assisted practice project with 72 synthetic orders only. Not client work. Personal review and reproduction by Hemanth remain pending.",
+    "challenge": "Keep displayed totals and downloaded rows consistent as filters change.",
+    "verification": "7 JavaScript test groups passed. The public dashboard showed 72 orders and $10,024.40; January filtering showed 12 orders. Earlier download testing confirmed 12 January CSV rows with expected headers; reset restored all 72.",
+    "scope": "Synthetic sales, not commercial results. Full mobile and cross-browser coverage remain open.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
@@ -69,32 +70,33 @@
     "demo_verified": true,
     "live_verified_at": "2026-12-25T00:56:48Z",
     "local_demo": "demos/sales-analytics/index.html",
-    "local_demo_label": "Bundled demo"
+    "local_demo_label": "Bundled demo",
+    "proof_label": "Demo dataset"
   },
   {
     "slug": "quotestudio",
     "title": "QuoteStudio",
-    "category": "BUSINESS UTILITIES",
+    "category": "BUSINESS OPERATIONS",
     "state": "Live",
-    "status_detail": "16 tests; public calculation smoke passed; print/PDF pending",
-    "summary": "Prepare consistent quotations and invoice drafts with exact currency calculations, transparent discounts and taxes, and printable client copies.",
-    "audience": "Independent service providers and small teams.",
-    "problem": "Manually assembled quotes are time-consuming and make it easy to introduce calculation errors or inconsistent formatting.",
-    "solution": "A local-first editor with a live document preview, validated line items, browser-level draft/issued states, PDF printing and JSON backup/restore.",
+    "status_detail": "16 automated tests \u00b7 exact totals",
+    "summary": "Create service quotes and invoice drafts with exact currency totals and a printable preview.",
+    "audience": "Freelancers and small service teams.",
+    "problem": "Manual quotations are prone to arithmetic and formatting mistakes.",
+    "solution": "A local-first document editor with line-item validation, explicit discounts, taxes, draft/issued states and JSON backup.",
     "features": [
       "Quote and invoice drafts",
-      "Exact minor-unit currency arithmetic",
-      "Local issue/duplicate/convert workflow",
-      "Print via browser and JSON backup/import"
+      "Minor-unit currency arithmetic",
+      "Issue, duplicate and convert locally",
+      "Browser print and JSON backup"
     ],
     "stack": [
       "HTML",
       "CSS",
       "JavaScript"
     ],
-    "challenge": "Keep document totals exact, validate monetary inputs, and prevent changes to locally issued records.",
-    "verification": "16 Node.js tests passed (including simulated DOM controller tests). In a real browser smoke test, changing sample quantity from 1 to 2 updated the total from $1,843.00 to $2,650.50; the value was restored. Native print/PDF output, full workflows, mobile layout and additional public interaction coverage remain unverified. No backend, payment processing or tax compliance claim. Public browser: changing sample quantity from 1 to 2 changed total from $1,843.00 to $2,650.50; original quantity was restored. Public smoke is limited to these observed flows; it is not a full end-to-end or cross-device validation.",
-    "scope": "Independent AI-assisted local-first demonstration; fictional sample client and document information. Not accounting, legal, tax or payment software. Not client work. Personal review and reproduction by Hemanth remain pending.",
+    "challenge": "Keep money calculations exact and prevent accidental changes to issued documents.",
+    "verification": "16 automated tests passed. On the public demo, increasing sample quantity from 1 to 2 changed $1,843.00 to $2,650.50; reverting restored the original total.",
+    "scope": "Local browser records only. Print/PDF, backup/import, mobile and full flows still need checks. Not accounting, payment or tax-compliance software.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
@@ -104,32 +106,33 @@
     "demo_verified": true,
     "live_verified_at": "2026-12-25T00:56:48Z",
     "local_demo": "demos/quote-studio/index.html",
-    "local_demo_label": "Bundled demo"
+    "local_demo_label": "Bundled demo",
+    "proof_label": "Verification"
   },
   {
     "slug": "workflowdesk",
     "title": "WorkflowDesk",
-    "category": "WORKFLOW TOOLS",
+    "category": "PROJECT WORKFLOWS",
     "state": "Live",
-    "status_detail": "15 tests; public milestone/risk filter smoke passed",
-    "summary": "Track software handoffs, milestones and delivery blockers in a local-first workspace with dependency-aware status rules.",
-    "audience": "Small teams that coordinate tasks and deliveries.",
-    "problem": "Scattered status notes make it difficult to see what needs action and understand the current workflow.",
-    "solution": "A browser-based project and milestone workspace that consolidates delivery planning, exposes dependency blockers and maintains a local activity trail with backup and import.",
+    "status_detail": "10 sample milestones \u00b7 30% progress",
+    "summary": "Organize delivery milestones, show dependency blockers and track progress without losing track of prerequisites.",
+    "audience": "Small delivery teams and independent developers.",
+    "problem": "Scattered status updates conceal blockers and lead to prematurely completed work.",
+    "solution": "A local project workspace with dependency-aware milestone transitions, risks, progress and a local activity trail.",
     "features": [
-      "Projects, milestones, priorities and ownership labels",
-      "Dependency-aware status transitions and cycle checks",
-      "Risk, readiness, overdue and progress metrics",
-      "Project and text filters; local JSON backup and import"
+      "Projects, priorities and milestones",
+      "Dependency and cycle checks",
+      "Progress, risk and blocked-work filters",
+      "JSON backup and import"
     ],
     "stack": [
       "HTML",
       "CSS",
       "JavaScript"
     ],
-    "challenge": "Validate a dependency graph, reject cycles and avoid marking work complete while prerequisites remain blocked.",
-    "verification": "15 automated Node.js tests passed covering domain logic and simulated DOM controller flows. In a real browser smoke test, marking a sample milestone Done changed displayed progress from 30% to 40%; the sample was restored. Actual file import/export, complete dialog and dependency flows, mobile layout and additional public interaction coverage remain unverified. Public browser: sample displayed 10 milestones and 30% progress; risk filter Blocked returned three milestones. Public smoke is limited to these observed flows; it is not a full end-to-end or cross-device validation.",
-    "scope": "Independent, AI-assisted local-first practice project using fictional starter data. Not multi-user SaaS, not a secure activity audit, and not client work. Personal review and reproduction by Hemanth remain pending.",
+    "challenge": "Prevent dependency cycles and completion when required work is unfinished.",
+    "verification": "15 automated tests passed. The public workspace showed ten milestones, 30% completion and three Blocked items. Earlier browser testing confirmed changing a milestone to Done updated progress from 30% to 40%, then was restored.",
+    "scope": "Single-browser storage, not shared-team SaaS. Native file operations, full dialogs and mobile remain unverified.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
@@ -139,32 +142,33 @@
     "demo_verified": true,
     "live_verified_at": "2026-12-25T00:56:48Z",
     "local_demo": "demos/workflowdesk/index.html",
-    "local_demo_label": "Bundled demo"
+    "local_demo_label": "Bundled demo",
+    "proof_label": "Demo workspace"
   },
   {
     "slug": "reconcilelab",
     "title": "ReconcileLab",
     "category": "DATA AUTOMATION",
     "state": "Live",
-    "status_detail": "14 tests; public reconciliation/sample-view smoke passed",
-    "summary": "Compare two CSV exports by explicit keys, flag duplicates and missing records, and prepare a reviewable exception report.",
-    "audience": "Operations and finance teams comparing exported datasets.",
-    "problem": "Comparing separate CSV exports manually is slow and can obscure missing or inconsistent records.",
-    "solution": "A browser-local reconciliation workflow with strict CSV parsing, fixed-point numeric comparisons and tolerance rules. Uncertain matches go to review rather than being silently paired.",
+    "status_detail": "13 sample groups \u00b7 5 issues to review",
+    "summary": "Compare two CSV exports with exact matching rules, tolerance checks and exception reporting.",
+    "audience": "Operations teams comparing records across systems.",
+    "problem": "Manual reconciliations obscure missing records, duplicates and mismatched amounts.",
+    "solution": "A browser-local tool with explicit key mappings and fixed-point numeric checks. Ambiguous duplicate matches go to review.",
     "features": [
-      "Two CSV uploads and selectable mapping",
-      "Exact matching keys and numeric tolerance",
-      "Duplicate, difference and unmatched review",
-      "Search, filters, pagination and CSV report"
+      "Two CSV inputs and column mapping",
+      "Exact keys and configurable tolerance",
+      "Difference, missing and duplicate review",
+      "Filters, pagination and CSV export"
     ],
     "stack": [
       "HTML",
       "CSS",
       "JavaScript"
     ],
-    "challenge": "Prevent ambiguous duplicate matches and preserve exact numeric comparison at tolerance boundaries.",
-    "verification": "14 automated tests passed, including simulated UI and report logic. In a real browser smoke test, sample data displayed 13 groups and 5 issues; Difference filtering yielded one record. Synthetic sample: 8 matched, 1 difference, 1 left-only, 1 right-only and 2 review. Native CSV file picker/download, mobile layout and additional public interaction coverage remain unverified. Public browser: synthetic sample displayed 13 groups with 5 requiring attention; Review filter yielded two rows. Public smoke is limited to these observed flows; it is not a full end-to-end or cross-device validation.",
-    "scope": "Independent, AI-assisted software demonstration; synthetic data only. All comparison is browser-local and does not make accounting or audit decisions. Personal review and reproduction by Hemanth remain pending.",
+    "challenge": "Avoid false duplicate matches and rounding errors near tolerance boundaries.",
+    "verification": "14 automated tests passed. On the public demo, 13 groups and five issues appeared; Review filtered to two rows. Earlier browser testing confirmed Difference showed one record.",
+    "scope": "File comparisons are browser-local, not accounting or auditing decisions. Native upload/download and mobile still need checks.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
@@ -174,23 +178,24 @@
     "demo_verified": true,
     "live_verified_at": "2026-12-25T00:56:48Z",
     "local_demo": "demos/reconcilelab/index.html",
-    "local_demo_label": "Bundled demo"
+    "local_demo_label": "Bundled demo",
+    "proof_label": "Sample reconciliation"
   },
   {
     "slug": "appointment-booking-api",
-    "title": "Slotwise \u00b7 Appointment Booking API",
+    "title": "Slotwise",
     "category": "BACKEND & API",
     "state": "Source published",
-    "status_detail": "Source published; public read-only showcase verified; API deployment pending",
-    "summary": "A working local appointment API with booking conflict protection, transactional persistence and a separate read-only schedule showcase.",
-    "audience": "Service businesses exploring appointment workflows.",
-    "problem": "An appointment system must prevent invalid bookings and make availability and errors explicit to callers.",
-    "solution": "A real local Python HTTP server with JSON REST endpoints, SQLite-backed appointment records and a browser dashboard. The bundled showcase is a static read-only sample, not a live API.",
+    "status_detail": "8 HTTP/database checks \u00b7 4 frontend tests",
+    "summary": "Appointment booking API with transactional SQLite records and overlap protection. Explore the read-only public schedule.",
+    "audience": "Appointment-based service businesses.",
+    "problem": "Booking systems must reject conflicting appointments, including concurrent requests.",
+    "solution": "A real localhost Python REST API and SQLite database support validation, booking changes and transactional overlap checks. A public static showcase exposes fictional schedule data only.",
     "features": [
-      "Availability queries and server-side validation",
-      "Create, reschedule and cancel via REST",
-      "Transactional overlap checks in SQLite",
-      "Filtered CSV export and a read-only schedule showcase"
+      "Availability and request validation",
+      "Book, reschedule and cancel locally",
+      "Transactional overlap protection",
+      "CSV export and read-only schedule view"
     ],
     "stack": [
       "Python",
@@ -199,9 +204,9 @@
       "CSS",
       "JavaScript"
     ],
-    "challenge": "Check availability and write atomically to prevent concurrent overlapping bookings; preserve the prior appointment when rescheduling fails.",
-    "verification": "8 actual loopback HTTP/database integration scenarios passed; 4 JavaScript logic tests passed; CLI smoke returned HTTP 200 and seven fictional rows. In a real browser, the separate static showcase displayed 7 fictional appointments. The actual booking UI, browser-to-API interaction, mobile layout and public writable API deployment remain unverified. Public writable backend is intentionally disabled until authentication and operational protections are implemented. Public static showcase was verified in a real browser: seven fictional appointments, 5.5 scheduled hours, three team members, read-only with no live API or editing. Separate real backend public-demo variant passed session-isolation checks locally; it is not deployed.",
-    "scope": "Independent AI-assisted localhost practice project using fictional appointments, not a live booking service or client system. The bundled static page contains a read-only snapshot of demo data, not a working shared backend. Personal review and reproduction by Hemanth remain pending.",
+    "challenge": "Check available slots and write bookings atomically, preserving prior bookings if rescheduling fails.",
+    "verification": "8 local HTTP/database integration tests and 4 frontend logic tests passed; a local CLI smoke returned HTTP 200. The public read-only showcase displayed seven fictional appointments, 5.5 scheduled hours and three team members. A local public-demo variant passed session-isolation checks.",
+    "scope": "Public showcase is static and has no editing or live API. The writable backend is not deployed; real browser API flow, mobile and production authentication are not verified.",
     "screenshot": null,
     "screenshot_alt": null,
     "screenshot_kind": null,
@@ -214,6 +219,7 @@
     "local_demo_label": "Read-only showcase",
     "showcase_url": "https://hemu312004.github.io/slotwise/",
     "showcase_verified": true,
-    "showcase_verified_at": "2026-12-25T00:57:17Z"
+    "showcase_verified_at": "2026-12-25T00:57:17Z",
+    "proof_label": "Backend verification"
   }
 ]
