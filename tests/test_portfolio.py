@@ -93,5 +93,5 @@ class PortfolioTest(unittest.TestCase):
             for asset in demo.assets:
                 parsed=urlparse(asset);self.assertFalse(parsed.scheme or parsed.path.startswith("/"));self.assertTrue((file.parent/parsed.path).is_file())
     def test_mobile_and_reduced_motion_css(self):
-        css=(ROOT/"dist/assets/site.css").read_text();self.assertIn("@media(max-width:730px)",css);self.assertIn("prefers-reduced-motion",css);self.assertIn("focus-visible",css);self.assertIn("grid-template-columns:1fr",css)
+        css=(ROOT/"dist/assets/cinematic-v2.css").read_text();self.assertIn("@media(max-width:730px)",css);self.assertIn("prefers-reduced-motion",css);self.assertIn("focus-visible",css);self.assertIn("grid-template-columns:1fr",css)
 if __name__=="__main__":unittest.main()
