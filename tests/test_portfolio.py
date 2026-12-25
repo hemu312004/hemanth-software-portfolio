@@ -56,17 +56,20 @@ class PortfolioTest(unittest.TestCase):
         profile,projects=build.read_metadata()
         expected={"afterglow-cinema":"afterglow-cinema","aerivel-studio":"aerivel-store"}
         self.assertEqual([x["slug"] for x in projects],list(expected))
-        self.assertEqual(sum(p["state"]=="Live" for p in projects),0)
-        self.assertEqual(sum(p["state"]=="Source published" for p in projects),2)
+        self.assertEqual(sum(p["state"]=="Live" for p in projects),2)
+        self.assertEqual(sum(p["state"]=="Source published" for p in projects),0)
         self.assertTrue(all(p["repo_verified"] and p["repo_url"] for p in projects))
         home=self.pages[(ROOT/"dist/index.html").resolve()]
         for p in projects:
             slug=p["slug"];repo="https://github.com/hemu312004/"+expected[slug];detail=self.pages[(ROOT/"dist/projects"/(slug+".html")).resolve()]
-            self.assertIsNone(p["demo_url"]);self.assertFalse(p["demo_verified"]);self.assertIsNone(p["live_verified_at"])
+            self.assertEqual(p["demo_url"],"https://hemu312004.github.io/"+expected[slug]+"/");self.assertTrue(p["demo_verified"]);self.assertTrue(p["live_verified_at"])
+            self.assertIn(p["demo_url"],home.hrefs);self.assertIn(p["demo_url"],detail.hrefs)
+            self.assertIn("Browser-local demo",detail.path.read_text())
+            self.assertIn("Full-stack source",detail.path.read_text())
             self.assertEqual(p["repo_url"],repo);self.assertIn(repo,detail.hrefs);self.assertIn(repo,home.hrefs)
             self.assertNotIn("Open live demo",detail.path.read_text())
             self.assertIn("Local setup:",detail.path.read_text())
-            self.assertIn("public",p["scope"].lower())
+            self.assertIn("not publicly deployed",p["scope"].lower())
         bad=dict(projects[0],state="Live",demo_url=None)
         with self.assertRaises(ValueError):build.validate(bad,profile)
         bad=dict(projects[0],repo_url="https://example.com",repo_verified=False)
