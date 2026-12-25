@@ -44,7 +44,7 @@ class PortfolioTest(unittest.TestCase):
                 if parsed.fragment:self.assertIn(parsed.fragment,self.pages[dest].ids)
     def test_semantic_landmarks_and_assets(self):
         for p in self.pages.values():
-            self.assertEqual(p.tags.count("h1"),1);self.assertEqual(p.tags.count("main"),1);self.assertTrue(p.language);self.assertIn("main",p.ids);self.assertEqual(p.errors,[]);self.assertNotIn("form",p.tags)
+            self.assertEqual(p.tags.count("h1"),1);self.assertEqual(p.tags.count("main"),1);self.assertTrue(p.language);self.assertIn("main",p.ids);self.assertEqual(p.errors,[]);self.assertEqual(p.tags.count("form"),1 if p.path.name=="index.html" else 0)
             for asset in p.assets:
                 parsed=urlparse(asset);self.assertFalse(parsed.scheme or parsed.path.startswith("/"));self.assertTrue((p.path.parent/parsed.path).is_file())
             for image in p.images:
@@ -120,7 +120,7 @@ class PortfolioTest(unittest.TestCase):
     def test_public_contact_and_locales(self):
         html=(ROOT/"dist/index.html").read_text()
         self.assertIn("mailto:chhemanthnagnaidu@gmail.com",html)
-        self.assertIn("https://docs.google.com/forms/d/e/",html)
+        self.assertIn("https://docs.google.com/forms/d/e/",html);self.assertIn("formResponse",html);self.assertNotIn("<iframe",html)
         self.assertNotIn("KL University",html)
         self.assertNotIn("B.Tech",html)
         self.assertIn('id="portfolio-language"',html)
